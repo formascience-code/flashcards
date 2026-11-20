@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G2 - Anatomie g&#233;n&#233;rale des os</title>
+</head>
+<body>
+<div id="fc">
+<style>
+#fc{max-width:640px;margin:auto;padding:16px;font-family:Arial,Helvetica,sans-serif;color:#5b4a3e;text-align:center}
+#fc img.logo{width:220px;max-width:70%;height:auto}
+#fc h2{font-size:26px;margin:8px 0 12px;color:#5b4a3e}
+#fc select{padding:9px 12px;border:1px solid #e3d6cd;border-radius:8px;font-size:15px;color:#5b4a3e;background:#fff}
+#fc .compteur{color:#c2a594;font-weight:bold;margin:12px 0}
+#fc .carte{position:relative;height:340px;cursor:pointer;user-select:none;-webkit-perspective:1200px;perspective:1200px}
+#fc .interieur{position:absolute;inset:0;-webkit-transform-style:preserve-3d;transform-style:preserve-3d;-webkit-transition:-webkit-transform .6s ease;transition:transform .6s ease}
+#fc .carte.retournee .interieur{-webkit-transform:rotateY(180deg);transform:rotateY(180deg)}
+#fc .carte.sans-anim .interieur{-webkit-transition:none;transition:none}
+#fc .face{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;background:#fff;border-radius:16px;box-shadow:0 6px 20px rgba(91,74,62,.15);padding:22px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:center;overflow:auto}
+#fc .face.dos{background:#faf6f3;-webkit-transform:rotateY(180deg);transform:rotateY(180deg)}
+@media (prefers-reduced-motion:reduce){#fc .interieur{-webkit-transition:none;transition:none}}
+#fc .theme{display:inline-block;font-size:13px;font-weight:bold;color:#fff;background:#c2a594;border-radius:20px;padding:4px 12px;margin-bottom:14px}
+#fc .question{font-size:22px;font-weight:bold;line-height:1.4}
+#fc .reponse{font-size:19px;line-height:1.55;color:#5b4a3e}
+#fc .reponse b{color:#9c826d}
+#fc .reponse ul{text-align:left;margin:8px auto 0;padding-left:22px;display:inline-block}
+#fc .reponse li{margin:3px 0}
+#fc .note{font-size:15px;color:#8a7768;margin-top:10px;line-height:1.45}
+#fc .aide{margin-top:14px;font-size:13px;color:#999}
+#fc .boutons{display:flex;justify-content:center;gap:10px;margin-top:18px;flex-wrap:wrap}
+#fc button{background:#c2a594;color:#fff;border:none;padding:11px 20px;border-radius:10px;font-size:15px;font-weight:bold;cursor:pointer}
+#fc button:hover{background:#b09382}
+#fc button:focus-visible,#fc .carte:focus-visible,#fc select:focus-visible{outline:3px solid #5b4a3e;outline-offset:2px}
+</style>
+
+<img class="logo" alt="FormaScience Strasbourg" src="data:image/png;base64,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">
+<h2>G2 - Anatomie g&#233;n&#233;rale des os</h2>
+
+<select id="filtre">
+  <option value="">Tous les th&#232;mes</option>
+  <option value="squelette">Le squelette</option>
+  <option value="classification">Fonctions et classification</option>
+  <option value="courts">Os courts</option>
+  <option value="longs">Os longs</option>
+  <option value="plats">Os plats</option>
+  <option value="irreguliers">Os irr&#233;guliers</option>
+</select>
+
+<div class="compteur" id="compteur"></div>
+
+<div class="carte" id="carte" tabindex="0">
+  <div class="interieur">
+    <div class="face">
+      <div id="recto"></div>
+      <div class="aide">Cliquez pour retourner la carte</div>
+    </div>
+    <div class="face dos">
+      <div id="verso"></div>
+      <div class="aide">Cliquez pour revoir la question</div>
+    </div>
+  </div>
+</div>
+
+<div class="boutons">
+  <button id="prec">Pr&#233;c&#233;dente</button>
+  <button id="melanger">M&#233;langer</button>
+  <button id="suiv">Suivante</button>
+</div>
+
+<script>
+var THEMES = {
+  squelette:      'Le squelette',
+  classification: 'Fonctions et classification',
+  courts:         'Os courts',
+  longs:          'Os longs',
+  plats:          'Os plats',
+  irreguliers:    'Os irréguliers'
+};
+
+// [theme, question, reponse, note (facultative)]
+var DONNEES = [
+  // ---------- Le squelette ----------
+  ['squelette', 'Combien d’os constants compte le squelette humain adulte ?',
+   '<b>210 os</b>'],
+  ['squelette', 'Combien d’os le bébé a-t-il à la naissance ?',
+   '<b>300 os</b>', 'Certains os se soudent durant la croissance.'],
+  ['squelette', 'Pourquoi le bébé a-t-il plus d’os que l’adulte ?',
+   'Parce que <b>certains os se soudent</b> durant la croissance.'],
+  ['squelette', 'Quel est le poids moyen du squelette humain ?',
+   '<b>17 kg</b>'],
+  ['squelette', 'Quel est l’os le plus long du corps humain ?',
+   'Le <b>fémur</b>', 'Il mesure 50 cm.'],
+  ['squelette', 'Quel est l’os le plus petit du corps humain ?',
+   'L’<b>étrier</b>, dans l’oreille', 'Il mesure 3 mm.'],
+  ['squelette', 'En combien de parties le squelette humain est-il divisé ?',
+   '<b>2 parties</b> :<ul><li>le squelette axial</li><li>le squelette appendiculaire</li></ul>'],
+  ['squelette', 'De quoi le squelette axial est-il constitué ?',
+   '<ul><li>des os du crâne et de la face</li><li>de la colonne vertébrale</li><li>du thorax : côtes et sternum</li><li>de l’os hyoïde</li></ul>'],
+  ['squelette', 'De quoi le squelette appendiculaire est-il constitué ?',
+   '<ul><li>des os des membres inférieurs et de la ceinture pelvienne (bassin)</li><li>des os des membres supérieurs et de la ceinture scapulaire (épaule)</li></ul>'],
+  ['squelette', 'Le sternum appartient-il au squelette axial ou appendiculaire ?',
+   'Au squelette <b>axial</b>', 'Le sternum fait partie du thorax.'],
+  ['squelette', 'La ceinture scapulaire appartient-elle au squelette axial ou appendiculaire ?',
+   'Au squelette <b>appendiculaire</b>', 'Les ceintures font partie du squelette appendiculaire.'],
+  ['squelette', 'Que désignent la ceinture scapulaire et la ceinture pelvienne ?',
+   'Ceinture scapulaire = <b>épaule</b><br>Ceinture pelvienne = <b>bassin</b>'],
+  ['squelette', 'L’os hyoïde appartient-il au squelette axial ou appendiculaire ?',
+   'Au squelette <b>axial</b>'],
+  ['squelette', 'Quelles grandes régions du squelette repère-t-on en vue antérieure ?',
+   '<ul><li>la tête</li><li>la ceinture scapulaire</li><li>le thorax</li><li>la ceinture pelvienne</li><li>la main</li><li>le pied</li></ul>'],
+
+  // ---------- Fonctions et classification ----------
+  ['classification', 'Quelles sont les 3 fonctions des os ?',
+   '<ul><li>le soutien</li><li>la protection</li><li>le mouvement</li></ul>'],
+  ['classification', 'En quoi consiste la fonction de soutien des os ?',
+   'Les os forment une <b>structure rigide</b> qui sert de support au corps et qui permet l’ancrage des organes mous.'],
+  ['classification', 'Quels os protègent l’encéphale ?',
+   'Les <b>os du crâne</b>'],
+  ['classification', 'Quels os protègent la moelle épinière ?',
+   'Les <b>vertèbres</b>', 'Attention : les os du crâne protègent l’encéphale, pas la moelle épinière.'],
+  ['classification', 'Quelle structure osseuse protège les organes vitaux du thorax ?',
+   'La <b>cage thoracique</b>'],
+  ['classification', 'Sur quoi repose la fonction de mouvement des os ?',
+   'Sur l’<b>agencement des os liés entre eux</b> et sur les <b>muscles</b> qui s’y insèrent.'],
+  ['classification', 'Combien existe-t-il de types morphologiques d’os ?',
+   '<b>4 types</b> :<ul><li>les os courts</li><li>les os longs</li><li>les os plats</li><li>les os irréguliers</li></ul>'],
+  ['classification', 'Quel type d’os répond à la relation L = l = e ?',
+   'Les <b>os courts</b>', 'L = longueur, l = largeur, e = épaisseur.'],
+  ['classification', 'Quel type d’os répond à la relation L &gt; l et e ?',
+   'Les <b>os longs</b>', 'La longueur est supérieure à la largeur et à l’épaisseur.'],
+  ['classification', 'Quel type d’os répond à la relation L et l &gt; e ?',
+   'Les <b>os plats</b>', 'La longueur et la largeur sont supérieures à l’épaisseur.'],
+  ['classification', 'Qu’est-ce qu’un os irrégulier ?',
+   'Un os de <b>forme complexe</b>, qui n’entre dans aucune des autres catégories (courts, longs, plats).'],
+  ['classification', 'Os du carpe et du tarse : de quel type d’os s’agit-il ?',
+   'D’<b>os courts</b>'],
+  ['classification', 'Fémur, humérus : de quel type d’os s’agit-il ?',
+   'D’<b>os longs</b>'],
+  ['classification', 'Scapula, os du crâne, sternum : de quel type d’os s’agit-il ?',
+   'D’<b>os plats</b>'],
+  ['classification', 'Pour quels animaux ces caractéristiques morphologiques sont-elles identiques ?',
+   'Pour l’<b>ensemble des mammifères</b> (et des vertébrés tétrapodes).'],
+
+  // ---------- Os courts ----------
+  ['courts', 'Combien de faces un os court possède-t-il ?',
+   '<b>6 faces</b>'],
+  ['courts', 'Décrivez la structure d’un os court, de la surface vers l’intérieur.',
+   '<ul><li><b>En surface</b> : des facettes articulaires</li><li><b>En périphérie</b> : une mince coque d’os compact</li><li><b>À l’intérieur</b> : de l’os spongieux</li></ul>'],
+  ['courts', 'De quel type de tissu osseux l’intérieur d’un os court est-il constitué ?',
+   'D’<b>os spongieux</b>', 'L’os compact forme seulement une mince coque en périphérie.'],
+  ['courts', 'Quel os est donné en exemple d’os court dans ce cours ?',
+   'La <b>patella</b>'],
+  ['courts', 'Quels éléments repère-t-on sur la patella ?',
+   '<ul><li>la base</li><li>l’apex</li><li>les facettes articulaires</li></ul>'],
+
+  // ---------- Os longs ----------
+  ['longs', 'Quelles sont les 3 parties d’un os long ?',
+   '<ul><li>l’épiphyse proximale</li><li>la diaphyse</li><li>l’épiphyse distale</li></ul>'],
+  ['longs', 'Qu’est-ce que la diaphyse ?',
+   'Le <b>corps</b> de l’os long.'],
+  ['longs', 'Qu’appelle-t-on l’épiphyse proximale et l’épiphyse distale ?',
+   'Épiphyse proximale = <b>tête supérieure</b> de l’os<br>Épiphyse distale = <b>tête inférieure</b> de l’os'],
+  ['longs', 'Comment la diaphyse d’un os long est-elle composée ?',
+   'D’une <b>cavité médullaire</b> entourée d’<b>os compact circulaire</b>.'],
+  ['longs', 'Quel os est donné en exemple d’os long dans ce cours ?',
+   'Le <b>fémur</b>'],
+
+  // ---------- Os plats ----------
+  ['plats', 'De quoi un os plat est-il composé ?',
+   'De <b>2 faces</b> et de <b>bords</b>.'],
+  ['plats', 'Décrivez la structure osseuse d’un os plat.',
+   '<b>Deux lames de tissu osseux compact</b>, entre lesquelles se trouve une <b>petite épaisseur de tissu spongieux</b>.'],
+  ['plats', 'Qu’est-ce que le diploé ?',
+   'Le <b>tissu spongieux</b> compris entre les deux lames (interne et externe) de tissu compact des os plats de la boîte crânienne.'],
+  ['plats', 'Quels exemples d’os plats sont détaillés dans ce cours ?',
+   '<ul><li>la voûte crânienne</li><li>la scapula</li></ul>'],
+  ['plats', 'Quels sont les 3 bords de la scapula ?',
+   '<ul><li>le bord supérieur</li><li>le bord médial</li><li>le bord latéral</li></ul>'],
+  ['plats', 'Quels sont les 3 angles de la scapula ?',
+   '<ul><li>l’angle supérieur</li><li>l’angle inférieur</li><li>l’angle latéral</li></ul>'],
+  ['plats', 'Quels autres éléments repère-t-on sur la scapula, en plus de ses bords et de ses angles ?',
+   '<ul><li>l’acromion</li><li>le processus coraïcoïde</li><li>la fosse subscapulaire</li></ul>'],
+
+  // ---------- Os irreguliers ----------
+  ['irreguliers', 'Quels os appelle-t-on os irréguliers ?',
+   'Les os qui, en raison de la <b>complexité de leur forme</b>, ne peuvent pas être classés dans une catégorie d’un autre type.'],
+  ['irreguliers', 'Quel exemple d’os irrégulier est donné dans ce cours ?',
+   'Les <b>vertèbres</b>'],
+  ['irreguliers', 'Quels éléments repère-t-on sur une vertèbre ?',
+   '<ul><li>le corps</li><li>le processus épineux</li><li>le foramen</li></ul>']
+];
+
+var toutes = DONNEES.map(function(d){
+  return {
+    theme: d[0],
+    recto: '<div class="theme">' + THEMES[d[0]] + '</div><div class="question">' + d[1] + '</div>',
+    verso: '<div class="theme">' + THEMES[d[0]] + '</div><div class="reponse">' + d[2] + '</div>' + (d[3] ? '<div class="note">' + d[3] + '</div>' : '')
+  };
+});
+
+/* ===== Fonctionnement des cartes ===== */
+var cartes = toutes.slice();
+var i = 0;
+var carte = document.getElementById('carte');
+
+// Affiche la carte numero i, cote question, sans animation
+function afficher(){
+  carte.classList.add('sans-anim');
+  carte.classList.remove('retournee');
+  document.getElementById('recto').innerHTML = cartes[i].recto;
+  document.getElementById('verso').innerHTML = cartes[i].verso;
+  document.getElementById('compteur').innerHTML = 'Carte ' + (i + 1) + ' / ' + cartes.length;
+  void carte.offsetWidth;
+  carte.classList.remove('sans-anim');
+}
+function aller(pas){ i = (i + pas + cartes.length) % cartes.length; afficher(); }
+function retourner(){ carte.classList.toggle('retournee'); }
+
+document.getElementById('carte').onclick = retourner;
+document.getElementById('carte').onkeydown = function(e){ if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); retourner(); } };
+document.getElementById('prec').onclick = function(){ aller(-1); };
+document.getElementById('suiv').onclick = function(){ aller(1); };
+document.getElementById('melanger').onclick = function(){
+  for (var k = cartes.length - 1; k > 0; k--) { var j = Math.floor(Math.random() * (k + 1)); var t = cartes[k]; cartes[k] = cartes[j]; cartes[j] = t; }
+  i = 0; afficher();
+};
+document.getElementById('filtre').onchange = function(){
+  var v = this.value;
+  cartes = toutes.filter(function(c){ return !v || c.theme === v; });
+  i = 0; afficher();
+};
+
+afficher();
+</script>
+</div>
+</body>
+</html>
