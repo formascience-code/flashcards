@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G6 - T&#234;te et cou</title>
+</head>
+<body>
+<div id="fc">
+<style>
+#fc{max-width:640px;margin:auto;padding:16px;font-family:Arial,Helvetica,sans-serif;color:#5b4a3e;text-align:center}
+#fc img.logo{width:220px;max-width:70%;height:auto}
+#fc h2{font-size:26px;margin:8px 0 12px;color:#5b4a3e}
+#fc select{padding:9px 12px;border:1px solid #e3d6cd;border-radius:8px;font-size:15px;color:#5b4a3e;background:#fff}
+#fc .compteur{color:#c2a594;font-weight:bold;margin:12px 0}
+#fc .carte{position:relative;height:340px;cursor:pointer;user-select:none;-webkit-perspective:1200px;perspective:1200px}
+#fc .interieur{position:absolute;inset:0;-webkit-transform-style:preserve-3d;transform-style:preserve-3d;-webkit-transition:-webkit-transform .6s ease;transition:transform .6s ease}
+#fc .carte.retournee .interieur{-webkit-transform:rotateY(180deg);transform:rotateY(180deg)}
+#fc .carte.sans-anim .interieur{-webkit-transition:none;transition:none}
+#fc .face{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;background:#fff;border-radius:16px;box-shadow:0 6px 20px rgba(91,74,62,.15);padding:22px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:center;overflow:auto}
+#fc .face.dos{background:#faf6f3;-webkit-transform:rotateY(180deg);transform:rotateY(180deg)}
+@media (prefers-reduced-motion:reduce){#fc .interieur{-webkit-transition:none;transition:none}}
+#fc .theme{display:inline-block;font-size:13px;font-weight:bold;color:#fff;background:#c2a594;border-radius:20px;padding:4px 12px;margin-bottom:14px}
+#fc .question{font-size:22px;font-weight:bold;line-height:1.4}
+#fc .reponse{font-size:19px;line-height:1.55;color:#5b4a3e}
+#fc .reponse b{color:#9c826d}
+#fc .reponse ul{text-align:left;margin:8px auto 0;padding-left:22px;display:inline-block}
+#fc .reponse li{margin:3px 0}
+#fc .note{font-size:15px;color:#8a7768;margin-top:10px;line-height:1.45}
+#fc .aide{margin-top:14px;font-size:13px;color:#999}
+#fc .boutons{display:flex;justify-content:center;gap:10px;margin-top:18px;flex-wrap:wrap}
+#fc button{background:#c2a594;color:#fff;border:none;padding:11px 20px;border-radius:10px;font-size:15px;font-weight:bold;cursor:pointer}
+#fc button:hover{background:#b09382}
+#fc button:focus-visible,#fc .carte:focus-visible,#fc select:focus-visible{outline:3px solid #5b4a3e;outline-offset:2px}
+</style>
+
+<img class="logo" alt="FormaScience Strasbourg" src="data:image/png;base64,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">
+<h2>G6 - T&#234;te et cou</h2>
+
+<select id="filtre">
+  <option value="">Tous les th&#232;mes</option>
+  <option value="axial">Squelette axial</option>
+  <option value="tete">Os de la t&#234;te</option>
+  <option value="crane">Os du cr&#226;ne</option>
+  <option value="face">Os de la face</option>
+  <option value="sutures">Sutures et foramens</option>
+  <option value="cou">Muscles et triangles du cou</option>
+  <option value="vaisseaux">Art&#232;res du cou</option>
+</select>
+
+<div class="compteur" id="compteur"></div>
+
+<div class="carte" id="carte" tabindex="0">
+  <div class="interieur">
+    <div class="face">
+      <div id="recto"></div>
+      <div class="aide">Cliquez pour retourner la carte</div>
+    </div>
+    <div class="face dos">
+      <div id="verso"></div>
+      <div class="aide">Cliquez pour revoir la question</div>
+    </div>
+  </div>
+</div>
+
+<div class="boutons">
+  <button id="prec">Pr&#233;c&#233;dente</button>
+  <button id="melanger">M&#233;langer</button>
+  <button id="suiv">Suivante</button>
+</div>
+
+<script>
+var THEMES = {
+  axial:     "Squelette axial",
+  tete:      "Os de la tête",
+  crane:     "Os du crâne",
+  face:      "Os de la face",
+  sutures:   "Sutures et foramens",
+  cou:       "Muscles et triangles du cou",
+  vaisseaux: "Artères du cou"
+};
+
+// [theme, question, reponse, note (facultative)]
+var DONNEES = [
+  // ---------- Squelette axial ----------
+  ["axial", "Qu’est-ce que le squelette axial ?", "Il forme l’<b>axe du corps</b> : il regroupe les os de la <b>tête</b>, de la <b>colonne vertébrale</b> et de la <b>cage thoracique</b>.", "Il soutient et protège."],
+  ["axial", "Quelles sont les 4 parties du squelette axial ?", "<ul><li>les os du crâne et de la face</li><li>la colonne vertébrale</li><li>le thorax</li><li>l’os hyoïde</li></ul>"],
+
+  // ---------- Os de la tête ----------
+  ["tete", "De quoi la tête est-elle composée ?", "Du <b>squelette du crâne</b> et du <b>squelette de la face</b>."],
+  ["tete", "Par quels os les orbites sont-elles délimitées ?", "Par des <b>os du crâne</b> et des <b>os de la face</b> : les orbites se situent à la jonction du crâne et de la face."],
+  ["tete", "À quel squelette les mâchoires appartiennent-elles ?", "Au <b>squelette de la face</b>", "Les deux mâchoires portent les dents."],
+
+  // ---------- Os du crâne ----------
+  ["crane", "Combien d’os constituent le crâne ?", "<b>8 os</b> : 2 os pairs et 4 os impairs."],
+  ["crane", "Quels sont les os pairs du crâne ?", "<ul><li>les 2 os <b>temporaux</b></li><li>les 2 os <b>pariétaux</b></li></ul>"],
+  ["crane", "Quels sont les os impairs du crâne ?", "<ul><li>l’os <b>frontal</b></li><li>l’os <b>ethmoïde</b></li><li>l’os <b>sphénoïde</b></li><li>l’os <b>occipital</b></li></ul>"],
+  ["crane", "Qu’est-ce que la voûte du crâne ?", "La partie <b>supérieure</b> du crâne : elle est <b>mince</b> et constituée essentiellement d’<b>os plats</b>."],
+  ["crane", "Qu’est-ce que la base du crâne ?", "La partie <b>inférieure</b> du crâne : elle est <b>épaisse</b> et constituée de <b>5 os</b>."],
+  ["crane", "En quoi la base du crâne est-elle subdivisée ?", "En <b>3 fosses crâniennes</b>, d’avant en arrière :<ul><li>la fosse antérieure</li><li>la fosse moyenne</li><li>la fosse postérieure</li></ul>"],
+  ["crane", "Qu’est-ce que la vue endocrânienne ?", "On retire la voûte du crâne par une <b>coupe horizontale</b>, puis on regarde la <b>base du crâne par le dessus</b>, depuis l’intérieur.", "Elle permet d’observer les 3 fosses crâniennes."],
+
+  // ---------- Os de la face ----------
+  ["face", "Quelles cavités les os de la face limitent-ils ?", "Les cavités <b>orale</b>, <b>nasale</b> et <b>orbitaires</b>."],
+  ["face", "Combien d’os constituent la face ?", "<b>12 os</b> : 5 os pairs (soit 10 os) et 2 os impairs."],
+  ["face", "Quels sont les 5 os pairs de la face ?", "<ul><li>l’os <b>zygomatique</b></li><li>l’os <b>nasal</b></li><li>l’os <b>lacrymal</b></li><li>l’os <b>palatin</b></li><li>l’os <b>maxillaire</b></li></ul>", "L’os palatin est visible sur une coupe sagittale."],
+  ["face", "Quels sont les 2 os impairs de la face ?", "<ul><li>la <b>mandibule</b></li><li>le <b>vomer</b></li></ul>"],
+  ["face", "Quelles sont les 3 parties de la mandibule ?", "<ul><li>le corps de la mandibule</li><li>la branche de la mandibule</li><li>l’angle de la mandibule</li></ul>"],
+
+  // ---------- Sutures et foramens ----------
+  ["sutures", "Que sont les sutures ?", "Des <b>lignes irrégulières</b> à la surface du crâne, formées par les <b>dentelures profondes</b> qui articulent les os du crâne entre eux."],
+  ["sutures", "Quels os sont unis par des sutures ?", "Uniquement les <b>os du crâne</b>", "Les os de la face ne sont pas unis par des sutures."],
+  ["sutures", "Que sont les foramens, et à quoi servent-ils ?", "Des <b>trous</b> qui traversent les os du crâne et de la face. Ils permettent le passage de <b>muscles</b>, de <b>nerfs</b> ou de <b>vaisseaux sanguins</b>."],
+  ["sutures", "Qu’est-ce que le bregma ?", "Le point de rencontre de la <b>suture coronale</b> et de la <b>suture sagittale</b>."],
+  ["sutures", "Qu’est-ce que le lambda ?", "Le point de jonction de la <b>suture sagittale</b> et de la <b>suture lambdoïde</b>.", "Il est situé en arrière du bregma."],
+  ["sutures", "Quelles sutures repère-t-on en vue supérieure de la tête ?", "<ul><li>la suture coronale</li><li>la suture sagittale</li><li>la suture lambdoïde</li></ul>"],
+  ["sutures", "Quels foramens et fissures repère-t-on en vue de face de la tête ?", "<ul><li>le foramen supra-orbitaire</li><li>le foramen infra-orbitaire</li><li>le foramen mentonnier</li><li>les fissures orbitaires supérieure et inférieure</li></ul>"],
+  ["sutures", "Quelles sutures repère-t-on en vue latérale de la tête ?", "<ul><li>la suture coronale</li><li>la suture squameuse</li><li>la suture occipito-mastoïdienne</li></ul>"],
+
+  // ---------- Muscles et triangles du cou ----------
+  ["cou", "Quel os du cou sert d’attache à de nombreux muscles ?", "L’<b>os hyoïde</b>, en avant du cou", "Le cou relie la tête au thorax."],
+  ["cou", "Muscle sterno-cléïdo-mastoïdien : quelles insertions et quel rôle de repère ?", "Du <b>sternum et de la clavicule</b> au <b>processus mastoïde</b>.<br>Il <b>sépare les régions antérieure et latérale</b> du cou."],
+  ["cou", "Quel muscle de la nuque limite en arrière la région latérale du cou ?", "Le muscle <b>trapèze</b>"],
+  ["cou", "Quels muscles du cou sont sus-hyoïdiens ? Lequel est sous-hyoïdien ?", "Sus-hyoïdiens : le <b>digastrique</b> et le <b>stylo-hyoïdien</b><br>Sous-hyoïdien : l’<b>omo-hyoïdien</b>"],
+  ["cou", "Muscle digastrique : quelle particularité ?", "Il possède <b>deux ventres reliés à l’os hyoïde</b>.", "C’est un muscle sus-hyoïdien."],
+  ["cou", "Muscle stylo-hyoïdien : quelles insertions ?", "Du <b>processus styloïde</b> à l’<b>os hyoïde</b>."],
+  ["cou", "Muscle omo-hyoïdien : quelles insertions ?", "De la <b>scapula</b> à l’<b>os hyoïde</b>.", "« Omo » = épaule. C’est un muscle sous-hyoïdien."],
+  ["cou", "Triangle omodigastrique : quelles limites et que contient-il ?", "Il est situé entre le muscle <b>sterno-cléïdo-mastoïdien</b>, le muscle <b>digastrique</b> et le muscle <b>omo-hyoïdien</b>.<br>Il contient la <b>bifurcation carotidienne</b>."],
+  ["cou", "Triangle scaléno-vertébral : où est-il situé et que contient-il ?", "À la <b>base du cou</b>, entre le muscle <b>scalène antérieur</b> et la <b>colonne cervicale</b>.<br>Il contient l’<b>origine de l’artère vertébrale</b>."],
+
+  // ---------- Artères du cou ----------
+  ["vaisseaux", "D’où naissent la carotide commune droite et la subclavière droite ?", "Du <b>tronc brachio-céphalique</b>"],
+  ["vaisseaux", "D’où naissent la carotide commune gauche et la subclavière gauche ?", "Directement de l’<b>arc aortique</b>"],
+  ["vaisseaux", "À quelle hauteur la carotide commune se divise-t-elle ?", "À hauteur de <b>C4</b>"],
+  ["vaisseaux", "En quelles branches la carotide commune se divise-t-elle, et que vascularisent-elles ?", "<ul><li>la <b>carotide interne</b> : l’encéphale</li><li>la <b>carotide externe</b> : la face et le cou</li></ul>"],
+  ["vaisseaux", "Qu’est-ce que le sinus carotidien ?", "Une <b>dilatation</b> à l’origine de la <b>carotide interne</b>, qui contient des <b>barorécepteurs</b>.", "Ils interviennent dans la régulation de la pression artérielle."],
+  ["vaisseaux", "D’où naît chaque artère vertébrale ?", "De l’<b>artère subclavière</b>"],
+  ["vaisseaux", "Quel est le trajet de l’artère vertébrale ?", "Elle monte dans les <b>foramens transversaires de C6 à C1</b>, contourne C1, puis pénètre dans le crâne par le <b>foramen magnum</b>."],
+  ["vaisseaux", "Comment se terminent les 2 artères vertébrales ?", "Elles s’unissent en <b>artère basilaire</b>."]
+];
+
+var toutes = DONNEES.map(function(d){
+  return {
+    theme: d[0],
+    recto: '<div class="theme">' + THEMES[d[0]] + '</div><div class="question">' + d[1] + '</div>',
+    verso: '<div class="theme">' + THEMES[d[0]] + '</div><div class="reponse">' + d[2] + '</div>' + (d[3] ? '<div class="note">' + d[3] + '</div>' : '')
+  };
+});
+
+/* ===== Fonctionnement des cartes ===== */
+var cartes = toutes.slice();
+var i = 0;
+var carte = document.getElementById('carte');
+
+// Affiche la carte numero i, cote question, sans animation
+function afficher(){
+  carte.classList.add('sans-anim');
+  carte.classList.remove('retournee');
+  document.getElementById('recto').innerHTML = cartes[i].recto;
+  document.getElementById('verso').innerHTML = cartes[i].verso;
+  document.getElementById('compteur').innerHTML = 'Carte ' + (i + 1) + ' / ' + cartes.length;
+  void carte.offsetWidth;
+  carte.classList.remove('sans-anim');
+}
+function aller(pas){ i = (i + pas + cartes.length) % cartes.length; afficher(); }
+function retourner(){ carte.classList.toggle('retournee'); }
+
+document.getElementById('carte').onclick = retourner;
+document.getElementById('carte').onkeydown = function(e){ if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); retourner(); } };
+document.getElementById('prec').onclick = function(){ aller(-1); };
+document.getElementById('suiv').onclick = function(){ aller(1); };
+document.getElementById('melanger').onclick = function(){
+  for (var k = cartes.length - 1; k > 0; k--) { var j = Math.floor(Math.random() * (k + 1)); var t = cartes[k]; cartes[k] = cartes[j]; cartes[j] = t; }
+  i = 0; afficher();
+};
+document.getElementById('filtre').onchange = function(){
+  var v = this.value;
+  cartes = toutes.filter(function(c){ return !v || c.theme === v; });
+  i = 0; afficher();
+};
+
+afficher();
+</script>
+</div>
+</body>
+</html>
